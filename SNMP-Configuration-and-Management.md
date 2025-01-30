@@ -51,8 +51,16 @@ Test with the same snmpwalk command again (on nmon, targeting web server)
 
 
 ***
+## MGMT SERVER
 
+Open server manager, go to Manage>Add Roles and Features, select AD, then click the defaults until you get to Services. Check the SNMP service. Check defaults until wizard is done.
 
+Open server manager, go to Manage>Add Roles and Features, select MGMT, then click the defaults until you get to Features. Check SNMP Tools. Check defaults until wizard is done.
 
+Enter a powershell session on AD by opening a PS window, then ```Invoke-Command -ComputerName ad01-louis -ScriptBlock { Set-NetFirewallRule -DisplayGroup "Remote Event Log Management" -Enabled True } -Credential louis.mattiolo-adm ```
+
+In server manager, right-click on AD, click Computer Management. Dropdown "Services and Applications", search Services for SNMP Service, right-click, go to properties. Select the security tab and add the community string (SYS265 in my case). In the lower box, configure to accept SNMP packets only from nmon01-louis. Close properties menu and right-click SNMP service gain, this time selecting "Restart".
+
+Test with the same snmpwalk command again (on nmon, targeting AD server)
 
 
