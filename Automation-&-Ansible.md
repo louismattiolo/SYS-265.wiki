@@ -67,6 +67,10 @@ ansible all -m ping -i inventory.txt
 Should result in something like this. 
 ![image](https://github.com/user-attachments/assets/bc4cf05e-eb92-400d-8777-51a79a439368)
 
+***
 
-Troubleshooting
+
+**Write up work in progress**
+
+
 
