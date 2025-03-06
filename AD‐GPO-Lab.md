@@ -14,7 +14,7 @@
 
 ## Searching the Event Log using PowerShell
 
-Get-EventLog -LogName [NAME OF LOG LIST] -Source "[SOURCE]" -Message "*[SEARCH TERM]*" | Format-List *
+`Get-EventLog -LogName [NAME OF LOG LIST] -Source "[SOURCE]" -Message "*[SEARCH TERM]*" | Format-List *`
 
 
 ## Great Resources
