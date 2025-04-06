@@ -26,7 +26,40 @@ Set the hostname
 Make sure to set forward and reverse lookup zones in the DNS records!!
 
 ***
-# Common Docker commands
+# Docker Install 
+
+Sometimes I have some issues install Docker specifically on ubuntu. I resort to this method when the traditional install does not work.
+
+```
+# Download the key file
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o docker.gpg
+
+# Manually inspect the key to verify it downloaded correctly
+cat docker.gpg
+
+# Import it to apt's trusted keyring directory
+sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/docker-archive-keyring.gpg docker.gpg
+
+# Clean up the temporary file
+rm docker.gpg
+```
+
+Setting up the repository using a slightly different approach:
+```
+# Determine Ubuntu version codename
+UBUNTU_CODENAME=$(lsb_release -cs)
+
+# Add the repository without GPG verification in the sources.list entry
+echo "deb [arch=$(dpkg --print-architecture)] https://download.docker.com/linux/ubuntu $UBUNTU_CODENAME stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+Then update and install docker
+```
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+```
+
+
+***
 ## Common Docker Commands
 
 This page provides a quick reference to frequently used Docker commands.
